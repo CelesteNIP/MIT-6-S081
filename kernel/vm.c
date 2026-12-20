@@ -46,6 +46,7 @@ kvmmake(void)
   // the highest virtual address in the kernel.
   kvmmap(kpgtbl, TRAMPOLINE, (uint64)trampoline, PGSIZE, PTE_R | PTE_X);
 
+  vmprint(kpgtbl);
   // allocate and map a kernel stack for each process.
   proc_mapstacks(kpgtbl);
 
@@ -143,6 +144,30 @@ walkaddr(pagetable_t pagetable, uint64 va)
 // va and size MUST be page-aligned.
 // Returns 0 on success, -1 if walk() couldn't
 // allocate a needed page-table page.
+static void
+vmprint_level(pagetable_t pagetable, int level)
+{
+  for(int i = 0; i < 512; i++){
+    pte_t pte = pagetable[i];
+    if(pte & PTE_V){
+      for(int j = 0; j < level; j++){
+        if(j) printk(" ");
+        printk("..");
+      }
+      uint64 child = PTE2PA(pte);
+      printk("%d: pte %p pa %p\n", i, (void *)pte, (void *)child);
+      if((pte & (PTE_R|PTE_W|PTE_X)) == 0)
+        vmprint_level((pagetable_t)child, level + 1);
+    }
+  }
+}
+
+void
+vmprint(pagetable_t pagetable)
+{
+  printk("page table %p\n", pagetable);
+  vmprint_level(pagetable, 1);
+}
 int
 mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
 {
