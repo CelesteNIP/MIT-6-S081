@@ -18,6 +18,8 @@
 
 具体实验进度请查看分支和提交记录。本仓库包含页表打印及 `exec` 用户态示例等练习。
 
+[查看按课程整理的 Lab 要求与实现记录](labs/README.md)。
+
 ## 构建与运行
 
 准备 RISC-V GNU 工具链和支持 `riscv64` 的 QEMU 后，在仓库根目录运行：
@@ -51,6 +53,8 @@ It contains **course labs and personal extensions completed by me**. I am respon
 - `Makefile`: build and run configuration.
 
 See the branches and commit history for individual exercises and progress. This repository includes page-table printing and a user-space `exec` example, among other exercises.
+
+[Browse the lab requirements and notes by lecture](labs/README.md).
 
 ## Build and run
 
