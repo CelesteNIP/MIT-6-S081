@@ -1,5 +1,7 @@
 # MIT 6.S081 · Operating System Engineering (Fall 2020)
 
+**最后更新日期 / Last updated：2026/12/22**
+
 <details open>
 <summary>简体中文</summary>
 
